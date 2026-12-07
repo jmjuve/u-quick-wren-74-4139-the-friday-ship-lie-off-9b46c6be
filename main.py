@@ -18,7 +18,14 @@ ENTRY = (
 
 
 def build_entry() -> str:
-    return ENTRY
+    text = ENTRY
+    # Second-pass guard: exactly one sentence — no sentence-ending
+    # punctuation may appear anywhere except the final character, so a
+    # stray second sentence can never slip into the artifact.
+    body = text.rstrip()
+    if any(p in body[:-1] for p in (". ", "! ", "? ")):
+        raise ValueError("entry must be exactly one sentence")
+    return text
 
 
 def validate(text: str) -> None:
