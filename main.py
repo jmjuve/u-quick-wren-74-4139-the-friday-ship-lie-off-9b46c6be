@@ -19,12 +19,12 @@ ENTRY = (
 
 def build_entry() -> str:
     text = ENTRY
-    # Second-pass guard: exactly one sentence — no sentence-ending
-    # punctuation may appear anywhere except the final character, so a
-    # stray second sentence can never slip into the artifact.
-    body = text.rstrip()
-    if any(p in body[:-1] for p in (". ", "! ", "? ")):
-        raise ValueError("entry must be exactly one sentence")
+    # Guard: one sentence only. A stray period mid-line would smuggle a
+    # second sentence past the gate, so reject any sentence-ending mark
+    # that is not the final character.
+    core = text.rstrip()
+    if any(mark in core[:-1] for mark in (". ", "! ", "? ")):
+        raise ValueError("entry must be a single sentence")
     return text
 
 
